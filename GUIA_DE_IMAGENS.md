@@ -94,3 +94,15 @@ A capa da moto e as fotos das páginas internas foram mantidas. A MotoStudent us
 - “Inclua a imagem de 2019 no espaço HISTORIA-2019 e escreva uma legenda.”
 - “Atualize INSTAGRAM-02 e mantenha a primeira fotografia.”
 - “Use as novas artes em EVENTO-DESKTOP, EVENTO-MOBILE e EVENTO-OG.”
+
+## Webinar Da UFCG à Yamaha
+
+Os arquivos ficam em `public/images/eventos/webinar-yamaha/`. Os dados e caminhos estão em `src/data/webinars.ts`. A capa da landing page apresenta o conteúdo como texto HTML.
+
+| Identificador | Arquivo | Dimensões | Uso e origem |
+| --- | --- | --- | --- |
+| `WEBINAR-YAMAHA-BANNER` | `banner.webp` | 1600 × 400 | Banner oficial recuperado do Google Forms e usado nos destaques da home e da agenda. |
+| `WEBINAR-YAMAHA-PALESTRANTE` | `palestrante.webp` | Proporção 3:4 sugerida | Espaço preparado para o retrato oficial. Use o arquivo fornecido pelo LABEM. |
+| `WEBINAR-YAMAHA-ARTE-PRINCIPAL` | `arte-principal.webp` | Proporção 4:5 sugerida | Referência para composição da landing page. Arquivo pendente. |
+| `WEBINAR-YAMAHA-OG` | `compartilhamento.jpg` | 1200 × 630 | Banner oficial redimensionado proporcionalmente e centralizado em fundo claro. |
+| `WEBINAR-YAMAHA-LOGOS` | `labem.webp`, `ufcg.webp`, `yamaha.webp`, `cct.webp`, `uaem.webp` | 95 × 55, 54 × 56, 133 × 35, 336 × 100 | Três recortes do banner oficial e o logotipo publicado pelo CCT. O arquivo da UAEM está pendente. |

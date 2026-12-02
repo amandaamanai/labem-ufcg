@@ -1,0 +1,42 @@
+---
+import { webinarPath, type Webinar } from '../data/webinars'
+import { availablePhoto } from '../utils/images'
+import { timestamp } from '../utils/opportunities'
+import { url } from '../utils/urls'
+
+const { webinar } = Astro.props as { webinar: Webinar }
+const banner = availablePhoto(webinar.banner)
+const ended = Date.now() >= timestamp(webinar.featuredUntil)
+---
+<article class="webinar-promo" data-hide-at={webinar.featuredUntil} hidden={ended}>
+  {banner && <img src={url('images/' + banner.file)} alt="" width="1600" height="400" loading="lazy" decoding="async" />}
+  <div class="webinar-promo-content">
+    <div>
+      <p class="eyebrow red-mark">Próximo webinar</p>
+      <h3>{webinar.title}</h3>
+      <p>{webinar.displayDate} · {webinar.times[0].hours} ({webinar.times[0].place})</p>
+    </div>
+    <a class="button" href={url(webinarPath(webinar))}>Conheça o webinar</a>
+  </div>
+</article>
+<style>
+  .webinar-promo {
+    margin-top: 22px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .webinar-promo[hidden] { display: none; }
+  .webinar-promo img { display: block; width: 100%; height: auto; }
+  .webinar-promo-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .webinar-promo-content h3 { margin: 4px 0; font: 800 clamp(1.8rem, 3.5vw, 2.5rem)/1.08 var(--display); }
+  .webinar-promo-content p { margin: 0; }
+</style>

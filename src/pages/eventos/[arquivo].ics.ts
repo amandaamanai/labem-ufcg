@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro'
 import { getEvent, type EventDetails } from '../../data/events'
+import { webinars } from '../../data/webinars'
 import { timestamp } from '../../utils/opportunities'
 
 function calendarEvent(event: EventDetails, end: string) {
@@ -25,9 +26,12 @@ function calendarEvent(event: EventDetails, end: string) {
 }
 
 export const getStaticPaths: GetStaticPaths = () => {
-  const event = getEvent()
-  if (!event?.active || !event.calendar || !event.endsAt || !(timestamp(event.startsAt) < timestamp(event.endsAt))) return []
-  return [{ params: { arquivo: 'agenda' }, props: { event, end: event.endsAt } }]
+  const generalEvent = getEvent()
+  const configured = [...webinars.map(event => ({ event, filename: event.slug })), { event: generalEvent, filename: 'agenda' }]
+  return configured.flatMap(({ event, filename }) =>
+    event?.active && event.calendar && event.endsAt && timestamp(event.startsAt) < timestamp(event.endsAt)
+      ? [{ params: { arquivo: filename }, props: { event, end: event.endsAt } }]
+      : [])
 }
 
 export const GET: APIRoute = ({ props }) => new Response(calendarEvent(props.event, props.end), {

@@ -7,11 +7,13 @@ import SubsystemCards from '../components/SubsystemCards.astro'
 import { homeSections, instagramBanner, partners, trajectory } from '../data/site'
 import { imageMap, imageSlots } from '../data/imageSlots'
 import { availablePhoto } from '../utils/images'
-import { getEvent } from '../data/events'
+import WebinarPromo from '../components/WebinarPromo.astro'
+import { getEvent, getFeaturedWebinar } from '../data/events'
 import { recruitment, recruitmentStatus } from '../data/recruitment'
 import { url } from '../utils/urls'
 
 const event = getEvent()
+const webinar = getFeaturedWebinar()
 const showEvent = event?.active && event.featured
 const showSelection = recruitment.status !== 'sem-edital' && recruitment.featured
 const socialSlots = instagramBanner.slots.map(id => imageSlots[id]).filter(slot => imageMap || availablePhoto(slot.photo) || availablePhoto(slot.mobile))
@@ -80,6 +82,7 @@ const openLogoSlots = Object.keys(imageSlots).filter(id => id.startsWith('PARTNE
               <div>{showEvent && <p>{event.title}</p>}<a class="button dark-outline" href={url('eventos/')}>Eventos e inscrições</a></div>
             </div>
           </div>
+          {webinar && <WebinarPromo {webinar} />}
         </section>
       )
       case 'instagram': return (
