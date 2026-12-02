@@ -18,6 +18,7 @@ const { webinar } = Astro.props as { webinar: Webinar }
 const { speaker } = webinar
 const day = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: webinar.timeZone }).format(timestamp(webinar.startsAt))
 const photo = availablePhoto(speaker.photo)
+const artwork = availablePhoto(webinar.artwork)
 const deadline = webinar.registrationEndsAt
 const registration = webinar.active && webinar.registration === 'aberta' && (!deadline || Date.now() < timestamp(deadline))
   ? formLinks(webinar.form).external : undefined
@@ -106,6 +107,10 @@ const supporters = webinar.supporters.map(item => ({ ...item, image: availablePh
         <h2 id="webinar-faq">Perguntas frequentes</h2>
         {webinar.questions.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
       </section>
+      {artwork && <section class="webinar-section webinar-artwork" aria-labelledby="webinar-artwork">
+        <h2 id="webinar-artwork">Arte de divulgação</h2>
+        <Photo photo={artwork} />
+      </section>}
       <section class="webinar-section webinar-organizations" aria-label="Organização e apoio">
         <h2>Organização</h2>
         {organizer.image ? <Photo photo={organizer.image} /> : <p>{organizer.name}</p>}

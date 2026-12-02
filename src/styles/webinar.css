@@ -87,6 +87,7 @@
 .webinar-faq details:last-child { border-bottom: 1px solid var(--webinar-line); }
 .webinar-faq summary { cursor: pointer; font-weight: 700; }
 .webinar-faq details p { margin: 8px 0 0; }
+.webinar-artwork img { max-width: min(100%, 600px); height: auto; border-radius: 20px; }
 .webinar-organizations { text-align: center; }
 .webinar-organizations h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); }
 .webinar-organizations > img { width: 110px; height: 63px; object-fit: contain; margin: 0 auto 27px; }

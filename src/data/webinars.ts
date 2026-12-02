@@ -5,6 +5,7 @@ export interface Webinar extends EventDetails {
   slug: string
   subtitle: string
   heroTitle: [string, string]
+  artwork?: Photo
   displayDate: string
   times: { place: string; hours: string }[]
   featuredUntil: string
@@ -39,6 +40,7 @@ export const webinars: Webinar[] = [{
   registration: 'aberta',
   title: 'Da UFCG à Yamaha',
   heroTitle: ['Da UFCG', 'à Yamaha'],
+  artwork: { file: directory + 'arte-principal.webp', alt: 'Arte oficial de divulgação do webinar Da UFCG à Yamaha' },
   subtitle: 'Estágio, Desafios e Experiências na Engenharia',
   description: 'Conheça a trajetória de Johanes Skyler, engenheiro mecânico formado pela UFCG e Especialista Industrial Jr. na Yamaha Motor.',
   banner: { file: directory + 'banner.webp', alt: 'Banner oficial do webinar Da UFCG à Yamaha' },
