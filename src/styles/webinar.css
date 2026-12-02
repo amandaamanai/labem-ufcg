@@ -106,7 +106,7 @@
   .webinar-facts, .webinar-organizations ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .webinar-topics { grid-template-columns: minmax(0,1fr); }
   .webinar-portrait { aspect-ratio: 4 / 3; }
-  .webinar-portrait img { position: absolute; }
+  .webinar-portrait img { position: absolute; object-position: center top; }
   .webinar-speaker-copy { grid-row: 1; }
 }
 @media (max-width: 390px) {
