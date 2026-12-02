@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro'
+import CopyLink from '../../components/CopyLink.astro'
+import ImageLabel from '../../components/ImageLabel.astro'
+import InstitutionalIcon from '../../components/InstitutionalIcon.astro'
+import Photo from '../../components/Photo.astro'
+import { webinars, webinarPath, type Webinar } from '../../data/webinars'
+import { availablePhoto } from '../../utils/images'
+import { formLinks, timestamp } from '../../utils/opportunities'
+import { url } from '../../utils/urls'
+import '../../styles/webinar.css'
+
+export function getStaticPaths() {
+  return webinars.map(webinar => ({ params: { webinar: webinar.slug }, props: { webinar } }))
+}
+
+const { webinar } = Astro.props as { webinar: Webinar }
+const { speaker } = webinar
+const day = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: webinar.timeZone }).format(timestamp(webinar.startsAt))
+const photo = availablePhoto(speaker.photo)
+const deadline = webinar.registrationEndsAt
+const registration = webinar.active && webinar.registration === 'aberta' && (!deadline || Date.now() < timestamp(deadline))
+  ? formLinks(webinar.form).external : undefined
+const shareUrl = Astro.site
+  ? new URL(url(webinarPath(webinar)), Astro.site).href
+  : new URL(webinarPath(webinar), 'https://amandaamanai.github.io/labem-ufcg/').href
+const whatsapp = 'https://wa.me/?text=' + encodeURIComponent(webinar.title + ' — ' + shareUrl)
+const sharing = { ...webinar.sharing, url: shareUrl }
+const facts = [
+  { icon: 'calendar', label: 'Data', text: webinar.displayDate },
+  ...webinar.times.map(({ place, hours }) => ({ icon: 'clock' as const, label: place, text: hours })),
+  { icon: 'video', label: webinar.format, text: webinar.location },
+  { icon: 'users', label: 'Público', text: 'Estudantes de graduação' },
+] as const
+const organizer = { ...webinar.organizer, image: availablePhoto(webinar.organizer.logo ? { file: webinar.organizer.logo, alt: webinar.organizer.name } : undefined) }
+const supporters = webinar.supporters.map(item => ({ ...item, image: availablePhoto(item.logo ? { file: item.logo, alt: item.name } : undefined) }))
+---
+<Base title={sharing.title ?? webinar.title} description={sharing.description ?? webinar.description} {sharing}>
+  <article class="webinar">
+    <section class="webinar-hero" aria-labelledby="webinar-title">
+      <div class="wrap webinar-hero-inner">
+        <nav class="webinar-breadcrumb" aria-label="Localização"><a href={url()}>Início</a><span aria-hidden="true">/</span><a href={url('eventos/')}>Eventos</a></nav>
+        <div class="webinar-hero-grid">
+          <div class="webinar-hero-copy">
+            <p class="eyebrow red-mark">Webinar LABEM</p>
+            <h1 id="webinar-title">{webinar.heroTitle[0]} <span>{webinar.heroTitle[1]}</span></h1>
+            <p class="webinar-subtitle">{webinar.subtitle}</p>
+            <div class="webinar-guest"><p><strong>{speaker.name}</strong></p><p>{speaker.role} · {speaker.area}</p></div>
+            {registration && <div class="webinar-hero-actions" data-hide-at={deadline}>
+              <a class="button" href={registration} data-webinar-registration>Garanta sua vaga</a>
+            </div>}
+          </div>
+          <aside class="webinar-date-card" aria-label="Data e horário do webinar">
+            <p class="eyebrow">{day}</p>
+            <time class="webinar-date" datetime={webinar.startsAt}>{webinar.displayDate}</time>
+            <div class="webinar-time-list">
+              {webinar.times.map(({ place, hours }) => <div><strong>{hours}</strong><span>{place}</span></div>)}
+            </div>
+            <p class="webinar-location"><InstitutionalIcon name="video" />{webinar.format} · {webinar.location}</p>
+            {webinar.countdown && <p class="webinar-countdown" data-countdown={webinar.startsAt} data-countdown-hide-after hidden></p>}
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <dl class="webinar-facts">
+        {facts.map(fact => <div>
+          <span class="webinar-icon"><InstitutionalIcon name={fact.icon} /></span>
+          <dt>{fact.label}</dt><dd>{fact.text}</dd>
+        </div>)}
+      </dl>
+      <section class="webinar-section webinar-about">
+        <p class="eyebrow red-mark">Sobre o evento</p>
+        <h2>Da formação acadêmica à realidade da indústria.</h2>
+        {webinar.about.map(paragraph => <p>{paragraph}</p>)}
+      </section>
+      <section class="webinar-section webinar-speaker" aria-labelledby="webinar-speaker">
+        <div class="webinar-portrait">
+          {photo ? <Photo {photo} /> : <span aria-hidden="true">{speaker.initials}</span>}
+          <ImageLabel id="WEBINAR-YAMAHA-PALESTRANTE" label="Retrato de Johanes Skyler" />
+        </div>
+        <div class="webinar-speaker-copy">
+          <p class="eyebrow red-mark">Conheça o palestrante</p>
+          <h2 id="webinar-speaker">{speaker.name}</h2>
+          <p class="webinar-speaker-role"><strong>{speaker.role}</strong><br />{speaker.area}</p>
+          {speaker.bio.map(paragraph => <p>{paragraph}</p>)}
+          <ol class="webinar-timeline" aria-label="Trajetória profissional">
+            {speaker.milestones.map(milestone => <li><strong>{milestone.period}</strong><span>{milestone.label}</span></li>)}
+          </ol>
+        </div>
+      </section>
+      <section class="webinar-section">
+        <h2>O que vamos conversar?</h2>
+        <ul class="webinar-topics">
+          {webinar.topics.map(topic => <li>
+            <span class="webinar-icon"><InstitutionalIcon name={topic.icon} /></span>
+            <h3>{topic.title}</h3><p>{topic.description}</p>
+          </li>)}
+        </ul>
+      </section>
+      <section class="webinar-section webinar-audience">
+        <span class="webinar-icon"><InstitutionalIcon name="graduation" /></span>
+        <div><h2>Para quem é este webinar?</h2><p>{webinar.audience}</p></div>
+      </section>
+      <section class="webinar-section webinar-faq" aria-labelledby="webinar-faq">
+        <h2 id="webinar-faq">Perguntas frequentes</h2>
+        {webinar.questions.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      </section>
+      <section class="webinar-section webinar-organizations" aria-label="Organização e apoio">
+        <h2>Organização</h2>
+        {organizer.image ? <Photo photo={organizer.image} /> : <p>{organizer.name}</p>}
+        <h2>Apoio</h2>
+        <ul>{supporters.map(item => <li>{item.image ? <Photo photo={item.image} /> : <span>{item.name}</span>}</li>)}</ul>
+      </section>
+      <section class="webinar-section webinar-cta" id="inscricoes" aria-labelledby="webinar-cta">
+        {registration && <div class="webinar-register" data-hide-at={deadline}>
+          <h2 id="webinar-cta">Garanta sua vaga!</h2>
+          <p>Conheça os desafios e aprendizados da carreira em engenharia. A inscrição acontece no formulário oficial.</p>
+          <a class="button" href={registration} data-webinar-registration>Realizar inscrição</a>
+        </div>}
+        {!registration && <h2 id="webinar-cta">Compartilhe o evento</h2>}
+        <div class="webinar-utility" aria-label="Compartilhamento e calendário">
+          <a class="button dark-outline" href={whatsapp}>Compartilhar no WhatsApp</a>
+          <CopyLink href={shareUrl} />
+          {webinar.active && webinar.calendar && webinar.endsAt && <a class="button dark-outline" href={url('eventos/' + webinar.slug + '.ics')} download>Adicionar ao calendário</a>}
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>

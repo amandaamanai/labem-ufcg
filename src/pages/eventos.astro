@@ -3,17 +3,20 @@ import Inner from '../layouts/Inner.astro'
 import Photo from '../components/Photo.astro'
 import GoogleForm from '../components/GoogleForm.astro'
 import CopyLink from '../components/CopyLink.astro'
-import { getEvent } from '../data/events'
+import WebinarPromo from '../components/WebinarPromo.astro'
+import { getEvent, getFeaturedWebinar } from '../data/events'
 import { institution, photos } from '../data/site'
 import { formatEventDate, formLinks, timestamp } from '../utils/opportunities'
 import { url } from '../utils/urls'
 const configured = getEvent()
+const webinar = getFeaturedWebinar()
 const event = configured?.active ? configured : null
 const labels = { 'em-breve': 'Inscrições em breve', aberta: 'Inscrições abertas', encerrada: 'Inscrições encerradas', 'sem-inscricao': 'Evento sem inscrição' }
 const canRegister = event?.registration === 'aberta' && !!formLinks(event.form).external
 const calendar = event?.calendar && event.endsAt && timestamp(event.startsAt) < timestamp(event.endsAt)
 ---
 <Inner imageGroup="EVENTO" title={event?.title ?? 'Eventos do LABEM'} summary={event?.subtitle ?? (event ? event.description : 'Acompanhe os próximos encontros, palestras e atividades de extensão do laboratório.')} photo={event?.banner ?? photos.class} mobilePhoto={event?.mobileBanner} sharing={event?.sharing}>
+  {webinar && <WebinarPromo {webinar} />}
   {event ? (
     <>
       <section class="content-section event-intro">

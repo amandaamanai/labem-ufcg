@@ -105,6 +105,16 @@ jobs:
                     }
                   }
                 }
+                await page.goto('http://127.0.0.1:4321/eventos/da-ufcg-a-yamaha/')
+                assert.equal(await page.locator('main iframe').count(), 0)
+                assert.equal(await page.locator('[data-webinar-registration]').count(), 2)
+                await page.evaluate(async () => {
+                  const logos = [...document.querySelectorAll('.webinar-organizations img')]
+                  await Promise.all(logos.map(logo => { logo.loading = 'eager'; return logo.decode() }))
+                  for (const label of document.querySelectorAll('.webinar .image-map-label')) label.hidden = true
+                  await document.fonts.ready
+                })
+                await page.screenshot({ path: `capturas/webinar-yamaha-${width}.png`, fullPage: true })
                 for (const [route, sections] of Object.entries(institutionalSections)) {
                   await page.goto('http://127.0.0.1:4321/' + route)
                   await page.evaluate(async () => {

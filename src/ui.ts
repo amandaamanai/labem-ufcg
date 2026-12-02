@@ -165,17 +165,37 @@ document.querySelectorAll<HTMLElement>('[data-countdown]').forEach(element => {
   if (!Number.isFinite(target)) return
   element.hidden = false
   const update = () => {
-    const minutes = Math.max(0, Math.floor((target - Date.now()) / 60000))
+    const remaining = target - Date.now()
+    if (remaining <= 0 && element.hasAttribute('data-countdown-hide-after')) {
+      element.hidden = true
+      return
+    }
+    const minutes = Math.max(0, Math.ceil(remaining / 60000))
     const days = Math.floor(minutes / 1440)
     const hours = Math.floor(minutes % 1440 / 60)
     element.textContent = Date.now() >= target ? 'O horário previsto chegou.' : `Faltam ${days} d, ${hours} h e ${minutes % 60} min.`
   }
   update()
+  if (Date.now() >= target) return
   const timer = window.setInterval(() => {
     update()
     if (Date.now() >= target) window.clearInterval(timer)
   }, 1000)
 })
+document.querySelectorAll<HTMLElement>('[data-hide-at]').forEach(element => {
+  const end = Date.parse(element.dataset.hideAt ?? '')
+  if (!Number.isFinite(end)) return
+  let timer: number
+  const update = () => {
+    window.clearTimeout(timer)
+    const remaining = end - Date.now()
+    element.hidden = remaining <= 0
+    if (remaining > 0) timer = window.setTimeout(update, Math.min(remaining, 2_147_483_647))
+  }
+  document.addEventListener('visibilitychange', update)
+  update()
+})
+
 const year = document.querySelector('[data-current-year]')
 if (year) year.textContent = String(new Date().getFullYear())
 

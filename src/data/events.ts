@@ -1,9 +1,11 @@
+import { webinars, type Webinar } from './webinars'
 import type { Photo } from './site'
 import type { GoogleForm, Sharing, TimedNotice } from '../utils/opportunities'
 
 export interface EventDetails {
   active: boolean
   registration: 'em-breve' | 'aberta' | 'encerrada' | 'sem-inscricao'
+  registrationEndsAt?: string
   title: string
   subtitle?: string
   description: string
@@ -26,7 +28,11 @@ export interface EventDetails {
   sharing?: Sharing
 }
 
-// Cadastre um evento com dados confirmados. Use null quando não houver evento ativo.
+// Cadastre eventos gerais aqui. As páginas de webinar têm sua própria coleção.
 export function getEvent(): EventDetails | null {
   return null
+}
+
+export function getFeaturedWebinar(): Webinar | undefined {
+  return webinars.find(webinar => webinar.active && webinar.featured)
 }
