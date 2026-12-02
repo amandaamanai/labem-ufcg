@@ -19,3 +19,9 @@ Mantenha as alterações em uma branch e revise o diff antes de incorporar à `m
 Com a autorização da UFCG, configure o domínio em **Settings > Pages > Custom domain** e solicite os registros DNS à equipe responsável. Depois de validar, habilite HTTPS e rode o workflow novamente. Confira os endereços de `robots.txt`, sitemap, imagens e canonicals com o novo domínio.
 
 [Documentação do GitHub Pages](https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Cloudflare Pages
+
+O projeto `labem-ufcg` acompanha a branch `main` do mesmo repositório. O Cloudflare executa `npm run build` e publica `dist`. O ambiente de produção define `NODE_VERSION=22`, `SITE_URL=https://labem-ufcg.pages.dev`, `BASE_PATH=/` e `ASTRO_TELEMETRY_DISABLED=1`.
+
+A URL pública é [labem-ufcg.pages.dev](https://labem-ufcg.pages.dev/). A configuração de GitHub Pages continua disponível para os links antigos. Verifique cada deploy em **Workers & Pages → labem-ufcg → Deployments** e teste a rota do webinar, as imagens e o calendário no endereço novo.
