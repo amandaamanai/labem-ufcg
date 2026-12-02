@@ -102,7 +102,7 @@ Os arquivos ficam em `public/images/eventos/webinar-yamaha/`. Os dados e caminho
 | Identificador | Arquivo | Dimensões | Uso e origem |
 | --- | --- | --- | --- |
 | `WEBINAR-YAMAHA-BANNER` | `banner.webp` | 1600 × 400 | Banner oficial recuperado do Google Forms e usado nos destaques da home e da agenda. |
-| `WEBINAR-YAMAHA-PALESTRANTE` | `palestrante.webp` | Proporção 3:4 sugerida | Espaço preparado para o retrato oficial. Use o arquivo fornecido pelo LABEM. |
-| `WEBINAR-YAMAHA-ARTE-PRINCIPAL` | `arte-principal.webp` | Proporção 4:5 sugerida | Exibida na seção Arte de divulgação quando o arquivo estiver presente. Arquivo pendente. |
+| `WEBINAR-YAMAHA-PALESTRANTE` | `palestrante.webp` | 722 × 973 | Retrato oficial fornecido pelo LABEM, com margens transparentes ajustadas. |
+| `WEBINAR-YAMAHA-ARTE-PRINCIPAL` | `arte-principal.webp` | 1080 × 1350 | Arte oficial exibida na seção Arte de divulgação, com a composição integral. |
 | `WEBINAR-YAMAHA-OG` | `compartilhamento.jpg` | 1200 × 630 | Banner oficial redimensionado proporcionalmente e centralizado em fundo claro. |
 | `WEBINAR-YAMAHA-LOGOS` | `labem.webp`, `ufcg.webp`, `yamaha.webp`, `cct.webp`, `uaem.webp` | 95 × 55, 54 × 56, 133 × 35, 336 × 100 | Três recortes do banner oficial e o logotipo publicado pelo CCT. O arquivo da UAEM está pendente. |
